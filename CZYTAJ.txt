@@ -1,0 +1,27 @@
+WIELKI SKOK PRZEZ POLSKĘ: wersja do instalacji na iPhonie
+
+Gra musi leżeć pod adresem https. Samo skopiowanie folderu do telefonu nie wystarczy.
+
+1. UMIEŚĆ GRĘ W INTERNECIE (na komputerze)
+   - Rozpakuj plik zip.
+   - Załóż konto na jednym z hostingów stron, np. Netlify, Cloudflare Pages albo GitHub Pages.
+   - Wgraj cały folder "wielki-skok", tak jak jest. Plik index.html ma leżeć na samej górze.
+   - Hosting poda adres zaczynający się od https://
+
+2. ZAINSTALUJ NA IPHONIE
+   - Otwórz ten adres w Safari i poczekaj, aż pojawi się ekran startowy gry.
+   - Stuknij Udostępnij, a potem "Do ekranu początkowego" i "Dodaj".
+   - Uruchom grę z nowej ikony, jeszcze z internetem. Potem działa też bez sieci.
+
+3. NOWA WERSJA GRY
+   - Wgraj nowy folder w to samo miejsce.
+   - Telefon pobierze zmiany przy następnym uruchomieniu z internetem, a pokaże je przy kolejnym.
+
+WARTO WIEDZIEĆ
+   - Postępy zapisują się tylko w tym telefonie. Usunięcie ikony może je skasować.
+   - Kto zna adres, może zagrać. Jeśli gra ma być prywatna, nie podawaj adresu publicznie.
+   - Gra nie zbiera żadnych danych i nie ma reklam.
+
+LICENCJA
+   Gra jest zastrzeżona: zasady są w LICENCJA.txt. Przed wgraniem wpisz tam swoje dane.
+   three.js i czcionka Baloo 2 mają własne licencje: LICENCJE-OBCE.txt. Ten plik musi zostać w paczce.
