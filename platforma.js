@@ -2,6 +2,9 @@
 (() => {
   const K = 'wielki-skok-przerwa', ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), aplikacja = matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches || navigator.standalone === true;
   document.documentElement.classList.toggle('aplikacja', aplikacja);
+  // iPhone w trybie aplikacji podaje czasem wysokość bez paska stanu; bez tej poprawki dół gry byłby ucięty
+  const wys = () => { const e = document.createElement('i'); e.style.cssText = 'position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) 0 0 env(safe-area-inset-left,0px)'; document.documentElement.append(e); const c = getComputedStyle(e), wciecie = parseFloat(c.paddingTop) + parseFloat(c.paddingLeft); e.remove(); const pion = innerHeight >= innerWidth, a = Math.min(screen.width, screen.height), b = Math.max(screen.width, screen.height), pelna = pion ? b : a, brak = pelna - innerHeight; document.documentElement.style.setProperty('--wys', aplikacja && ios && wciecie > 0 && innerWidth === (pion ? a : b) && brak > 0 && brak <= 120 ? pelna + 'px' : aplikacja ? innerHeight + 'px' : '100dvh'); };
+  wys(); ['resize', 'orientationchange', 'pageshow'].forEach(n => addEventListener(n, () => { wys(); setTimeout(wys, 350); })); visualViewport?.addEventListener('resize', wys); addEventListener('DOMContentLoaded', wys);
   // iOS potrafi zamknąć aplikację w tle: zapamiętaj miejsce i wróć do niego, jeśli przerwa była krótka
   let zdjecie = null, dane; try { const d = JSON.parse(localStorage.getItem(K) || 'null'); if (d && Date.now() - d.kiedy < 2 * 36e5) dane = d; localStorage.removeItem(K); } catch { }
   const zapisz = () => { try { const d = zdjecie?.(); if (d?.save) localStorage.setItem(K, JSON.stringify({ save: d.save, kiedy: Date.now() })); else localStorage.removeItem(K); } catch { } };
