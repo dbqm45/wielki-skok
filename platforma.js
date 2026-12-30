@@ -22,5 +22,5 @@
   document.addEventListener('touchmove', e => { const p = e.target.closest?.('.panel,.plan'), y = e.touches[0].clientY, w = y - y0; y0 = y; const jest = p && p.scrollHeight > p.clientHeight + 1 && (w > 0 ? p.scrollTop > 0 : p.scrollTop + p.clientHeight < p.scrollHeight - 1); if ((e.touches.length > 1 || !jest) && e.cancelable) e.preventDefault(); }, { passive: false });
   addEventListener('scroll', () => { if (scrollX || scrollY) scrollTo(0, 0); }, { passive: true });
   navigator.storage?.persist?.().catch(() => { });
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(e => console.warn('Tryb bez sieci niedostępny:', e.message)); });
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(r => { if (!navigator.connection?.saveData) setTimeout(() => r.active?.postMessage('muzyka'), 8000); }).catch(e => console.warn('Tryb bez sieci niedostępny:', e.message)); });
 })();
