@@ -1,0 +1,22 @@
+WIELKI SKOK PRZEZ POLSKĘ
+Copyright (c) 2026 KAMIL PILISZEK. Wszelkie prawa zastrzeżone.
+
+Możesz grać w tę grę pod adresem, pod którym udostępnia ją właściciel, na własny, niekomercyjny użytek.
+
+Bez pisemnej zgody właściciela nie wolno:
+- kopiować gry ani jej części i umieszczać jej gdzie indziej,
+- zmieniać jej ani tworzyć na jej podstawie innych gier,
+- sprzedawać jej, wypożyczać ani dodawać do innych produktów,
+- używać jej postaci, plansz, grafiki, muzyki, tekstów, nazwy i ikony.
+
+Publiczny dostęp do plików nie oznacza zgody na ich używanie.
+Zastrzeżenia nie ograniczają uprawnień, które wynikają wprost z przepisów prawa.
+Elementy innych autorów mają własne licencje. Są opisane w pliku LICENCJE-OBCE.txt.
+
+Kontakt: dbqm45@gmail.com
+
+---
+Copyright (c) 2026 [OWNER]. All rights reserved.
+You may play this game for personal, non-commercial use where the owner makes it available.
+No permission is granted to copy, modify, redistribute or sell it, in whole or in part.
+Third-party components are covered by their own licences, listed in LICENCJE-OBCE.txt.
