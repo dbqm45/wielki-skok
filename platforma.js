@@ -17,7 +17,10 @@
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { }
   // bez powiększania szczypaniem i podwójnym stuknięciem, bez menu po przytrzymaniu
   ['gesturestart', 'gesturechange', 'dblclick', 'contextmenu'].forEach(n => document.addEventListener(n, e => e.preventDefault(), { passive: false }));
-  document.addEventListener('touchmove', e => { if (e.touches.length > 1 || !e.target.closest?.('.panel,.plan')) e.preventDefault(); }, { passive: false });
+  // przewijać wolno tylko panel, który się nie mieści, i tylko do jego końca; inaczej iPhone przesuwa całą planszę pod spodem
+  let y0 = 0; document.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchmove', e => { const p = e.target.closest?.('.panel,.plan'), y = e.touches[0].clientY, w = y - y0; y0 = y; const jest = p && p.scrollHeight > p.clientHeight + 1 && (w > 0 ? p.scrollTop > 0 : p.scrollTop + p.clientHeight < p.scrollHeight - 1); if ((e.touches.length > 1 || !jest) && e.cancelable) e.preventDefault(); }, { passive: false });
+  addEventListener('scroll', () => { if (scrollX || scrollY) scrollTo(0, 0); }, { passive: true });
   navigator.storage?.persist?.().catch(() => { });
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(e => console.warn('Tryb bez sieci niedostępny:', e.message)); });
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(r => { if (!navigator.connection?.saveData) setTimeout(() => r.active?.postMessage('muzyka'), 8000); }).catch(e => console.warn('Tryb bez sieci niedostępny:', e.message)); });
 })();
