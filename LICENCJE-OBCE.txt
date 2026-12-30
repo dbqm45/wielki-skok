@@ -126,3 +126,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 Muzyka powstała z próbek VSCO 2: Community Edition i Versilian Community Sample Library, Versilian Studios.
 Licencja CC0 nie wymaga podania autora; robimy to z wdzięczności.
+
+=== 4. Głosy zwierząt (CC0 1.0 i domena publiczna) ===
+
+Kura: "Chicken Single Alarm Call", Rudmer_Rotteveel (Freesound 316920, CC0), w opracowaniu DJ WoodZ (CC0).
+Pies: T_saurus (Freesound 742053, CC0).
+Koza: "Sheep bleating.ogg", Wikimedia Commons, domena publiczna, przerobione.
+Gołąb: "pigeon territorial coo", 5ro4 (Freesound 649390, CC0).
+Skrzydła gołębi: "pigeons flying wings noise", 5ro4 (Freesound 701283, CC0).
